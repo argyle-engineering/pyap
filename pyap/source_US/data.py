@@ -503,6 +503,7 @@ street_type_list = [
     "Exts",
     "Fall",
     "Falls",
+    "Farms",
     "Ferry",
     "Field",
     "Fields",
@@ -1193,6 +1194,11 @@ occupancy = r"""
                     # number below, which would stop at "220".
                     (?:\b\d{{1,4}}-\d{{1,4}}\b(?!-))
                     |
+                    # Bare suite number followed by a mailbox number, e.g.
+                    # "202 #140" in "4809 W. 41st 202 #140". It goes before
+                    # the plain number below, which would stop at "202".
+                    (?:\b\d{{1,5}}\ \#\ ?\d{{1,5}}\b)
+                    |
                     (?:
                         # ACP mailbox id, e.g. "# ACP4821"
                         \#\ ?[Aa][Cc][Pp]\d{{1,4}}\b
@@ -1260,6 +1266,11 @@ po_box = r"""
             )
         """.format(po_marker=po_marker)
 
+# A "PMB" without its number, ending the street line after a unit:
+# "9900 Poplar Tent Rd Ste 115 PMB". Only taken after a street, never as an
+# address of its own, so it is kept out of `po_box`.
+bare_pmb = r"""[Pp][Mm][Bb](?=\ *(?:\n|,|$))"""
+
 phone_number = r"""
             (?:
                 \*?(?:[Pp][Hh]\ )?
@@ -1304,7 +1315,7 @@ full_street = r"""
                     (?:{part_div}{building})?
                     (?:{part_div}?{occupancy})?
                     (?:{part_div}{mail_stop})?
-                    (?:{part_div}(?P<po_box_a>{po_box}))?
+                    (?:{part_div}(?P<po_box_a>{po_box}|{bare_pmb}))?
                 )?
             )
             |
@@ -1325,6 +1336,7 @@ full_street = r"""
     occupancy=occupancy,
     mail_stop=mail_stop,
     po_box=po_box,
+    bare_pmb=bare_pmb,
 )
 
 
