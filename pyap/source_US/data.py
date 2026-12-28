@@ -111,7 +111,7 @@ street_number = r"""(?P<street_number>
                             {ten_to_ninety}
                         )
                         |
-                        (?:\b\d{from_to}(?:\-?(?:\d{from_to}|[A-Z]))?\ )
+                        (?:\b\d{from_to}(?:\-?(?:\d{from_to}|[A-Za-z]))?\ )
                     )
                 """.format(
     thousand=thousand,

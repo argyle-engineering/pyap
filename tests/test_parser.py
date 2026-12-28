@@ -413,6 +413,19 @@ def test_combine_results():
             },
         ),
         (
+            "12345b Moonstone Drive\nExampletown, NY 12110\nAlbany",
+            {
+                "street_number": "12345b",
+                "street_type": "Drive",
+                "street_name": "Moonstone",
+                "city": "Exampletown",
+                "region1": "NY",
+                "postal_code": "12110",
+                "line1": "12345b Moonstone Drive",
+                "line2": "",
+            },
+        ),
+        (
             "2744W GRANDIOSE WAY#100\nLEHI UT 84043",
             {
                 "street_number": "2744W",
